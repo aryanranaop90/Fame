@@ -1,14 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAME CLIPPING — Short-Form Content &amp; Organic Distribution Agency</title>
-  <meta name="description" content="FAME CLIPPING transforms long-form content into engaging short-form videos that help creators reach wider audiences. 100M+ views generated and 25+ clients worked with." />
+  <title>FAME CLIPPING — Your Content. Our Clippers. Millions of Views.</title>
+  <meta name="description" content="FAME CLIPPING transforms long-form content into engaging short-form videos. 100M+ views generated, 10,000+ clippers network, global client reach, and 25+ clients worked with." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    @property --border-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
     :root {
       --cyan: #00D9FF;
       --white: #FFFFFF;
@@ -19,15 +26,16 @@
       --shadow-sm: 0 6px 20px rgba(10, 17, 20, 0.05);
       --shadow-md: 0 18px 42px rgba(10, 17, 20, 0.09);
       --shadow-cyan: 0 12px 30px rgba(0, 217, 255, 0.3);
+      --shadow-cyan-glow: 0 14px 36px rgba(0, 217, 255, 0.24);
       --shadow-3d-white: 0 8px 0 #E2EEF2, 0 18px 36px rgba(10, 17, 20, 0.06);
       --shadow-3d-cyan: 0 8px 0 #00D9FF, 0 20px 38px rgba(0, 217, 255, 0.16);
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --max-width: 1220px;
+      --max-width: 1240px;
 
-      /* Crisp SVG 3D Architectural Textures (Cyan & White Only, No Gradients) */
+      /* Crisp SVG 3D Architectural Textures (Cyan & White Only) */
       --tex-dots-cyan: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.15' fill='%2300D9FF' fill-opacity='0.14'/%3E%3C/svg%3E");
       --tex-iso-cyan: url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 17.32V52L30 34.64L0 52V17.32L30 0Z' fill='none' stroke='%2300D9FF' stroke-opacity='0.08' stroke-width='1'/%3E%3Cpath d='M30 0V34.64M0 17.32L30 34.64L60 17.32' fill='none' stroke='%2300D9FF' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
       --tex-iso-white: url("data:image/svg+xml,%3Csvg width='64' height='56' viewBox='0 0 64 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32 0L64 18.67V56L32 37.33L0 56V18.67L32 0Z' fill='none' stroke='%23FFFFFF' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M32 0V37.33M0 18.67L32 37.33L64 18.67' fill='none' stroke='%23FFFFFF' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
@@ -85,26 +93,120 @@
     }
 
     /* =========================
-       3D SURFACE TEXTURE HELPERS
+       TOP LOADING BAR ANIMATION
+       ========================= */
+    .page-loader-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background-color: var(--cyan);
+      z-index: 2000;
+      transform-origin: left;
+      transform: scaleX(0);
+      opacity: 1;
+      pointer-events: none;
+      animation: topLoadSweep 0.9s var(--ease) forwards;
+    }
+
+    @keyframes topLoadSweep {
+      0% { transform: scaleX(0); opacity: 1; }
+      75% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0; }
+    }
+
+    /* =========================
+       3D & SUBTLE BACKGROUND TEXTURES
        ========================= */
     .surface-dots {
       background-color: var(--white);
       background-image: var(--tex-dots-cyan);
+      animation: bgDriftDots 36s linear infinite;
     }
 
     .surface-iso {
       background-color: var(--white);
       background-image: var(--tex-iso-cyan);
+      animation: bgDriftIso 48s linear infinite;
     }
 
     .surface-cyan-3d {
       background-color: var(--cyan);
       background-image: var(--tex-iso-white);
+      animation: bgDriftIso 48s linear infinite;
+    }
+
+    @keyframes bgDriftDots {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 48px; }
+    }
+
+    @keyframes bgDriftIso {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 52px; }
     }
 
     .tilt-3d {
       transform-style: preserve-3d;
       will-change: transform;
+    }
+
+    /* Animated Cyan/White Border (Strictly #00D9FF & #FFFFFF) */
+    .animated-border-card {
+      border: 2.5px solid transparent;
+      background-image:
+        linear-gradient(var(--white), var(--white)),
+        conic-gradient(from var(--border-angle), var(--cyan) 0deg, var(--white) 90deg, var(--cyan) 180deg, rgba(0, 217, 255, 0.25) 270deg, var(--cyan) 360deg);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      animation: spinBorder 5.5s linear infinite;
+    }
+
+    @keyframes spinBorder {
+      to { --border-angle: 360deg; }
+    }
+
+    /* Animated Section Divider */
+    .section-divider {
+      width: 100%;
+      height: 2px;
+      background-color: var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-divider::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      margin-inline: auto;
+      background-color: var(--cyan);
+      transform: scaleX(0);
+      transition: transform 0.9s var(--ease);
+    }
+
+    .section-divider.visible::after {
+      transform: scaleX(1);
+    }
+
+    /* =========================
+       FLOATING CYAN PARTICLES CANVAS
+       ========================= */
+    .particles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > .container,
+    .performance-section > .container {
+      position: relative;
+      z-index: 1;
     }
 
     /* =========================
@@ -233,12 +335,12 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 36px;
+      gap: 28px;
       list-style: none;
     }
 
     .nav-link {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: 0.02em;
@@ -323,7 +425,7 @@
        SECTION SHARED UTILITIES
        ========================= */
     .section {
-      padding-block: 116px;
+      padding-block: 114px;
     }
 
     .section-eyebrow {
@@ -360,7 +462,7 @@
 
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-size: clamp(2.05rem, 4.2vw, 3.2rem);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.025em;
@@ -369,9 +471,28 @@
     }
 
     .section-lead {
-      font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+      font-size: clamp(1.03rem, 1.5vw, 1.18rem);
       color: var(--ink-muted);
       max-width: 680px;
+    }
+
+    /* Text reveal clip animation */
+    .text-reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    .text-reveal-inner {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.75s var(--ease), opacity 0.65s ease;
+    }
+
+    .visible .text-reveal-inner,
+    .text-reveal-inner.is-shown {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     /* =========================
@@ -398,9 +519,10 @@
        HERO SECTION
        ========================= */
     .hero {
-      padding-top: 92px;
-      padding-bottom: 104px;
+      padding-top: 86px;
+      padding-bottom: 102px;
       position: relative;
+      overflow: hidden;
     }
 
     .hero-grid {
@@ -412,15 +534,15 @@
 
     .hero-animate {
       opacity: 0;
-      transform: translateY(18px);
-      animation: heroUp 0.7s var(--ease) forwards;
+      transform: translateY(20px);
+      animation: heroUp 0.72s var(--ease) forwards;
     }
 
-    .hero-delay-1 { animation-delay: 0.05s; }
-    .hero-delay-2 { animation-delay: 0.14s; }
-    .hero-delay-3 { animation-delay: 0.24s; }
-    .hero-delay-4 { animation-delay: 0.34s; }
-    .hero-delay-5 { animation-delay: 0.42s; }
+    .hero-delay-1 { animation-delay: 0.08s; }
+    .hero-delay-2 { animation-delay: 0.16s; }
+    .hero-delay-3 { animation-delay: 0.26s; }
+    .hero-delay-4 { animation-delay: 0.36s; }
+    .hero-delay-5 { animation-delay: 0.46s; }
 
     @keyframes heroUp {
       to {
@@ -434,7 +556,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero-badges-row .section-eyebrow {
@@ -457,14 +579,34 @@
       box-shadow: 0 3px 0 rgba(10, 17, 20, 0.12);
     }
 
+    .hero-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-tagline-bar {
+      width: 26px;
+      height: 3px;
+      background-color: var(--cyan);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
     .hero-headline {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.65rem, 5.5vw, 4.65rem);
+      font-size: clamp(2.6rem, 5.4vw, 4.55rem);
       font-weight: 700;
       line-height: 1.02;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .hero-headline .accent-underline {
@@ -474,10 +616,10 @@
     }
 
     .hero-subheadline {
-      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      font-size: clamp(1.08rem, 1.6vw, 1.28rem);
       color: var(--ink-muted);
       max-width: 590px;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
       line-height: 1.68;
     }
 
@@ -486,7 +628,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 16px;
-      margin-bottom: 46px;
+      margin-bottom: 42px;
     }
 
     .hero-platforms {
@@ -494,7 +636,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px 24px;
-      padding-top: 28px;
+      padding-top: 26px;
       border-top: 1px solid var(--border-light);
     }
 
@@ -534,6 +676,7 @@
     /* 3D Textured Editorial Agency Pipeline Panel */
     .hero-panel-wrap {
       perspective: 1100px;
+      will-change: transform;
     }
 
     .hero-panel {
@@ -654,7 +797,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 30s linear infinite;
+      animation: marqueeScroll 32s linear infinite;
     }
 
     .marquee-bar:hover .marquee-track {
@@ -695,17 +838,19 @@
     }
 
     /* =========================
-       PERFORMANCE SECTION
+       AGENCY STATISTICS / PERFORMANCE SECTION
        ========================= */
     .performance-section {
       padding-block: 112px;
       color: var(--white);
+      position: relative;
+      overflow: hidden;
       border-bottom: 6px solid rgba(10, 17, 20, 0.08);
     }
 
     .performance-grid {
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
+      grid-template-columns: 1.04fr 0.96fr;
       gap: 48px;
       align-items: center;
     }
@@ -728,9 +873,9 @@
     .performance-stats-row {
       display: flex;
       align-items: baseline;
-      gap: 40px;
+      gap: 36px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .performance-stat-block {
@@ -740,7 +885,7 @@
 
     .performance-stat {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(3.4rem, 7.2vw, 6rem);
+      font-size: clamp(2.85rem, 6.2vw, 4.9rem);
       font-weight: 700;
       line-height: 0.95;
       letter-spacing: -0.04em;
@@ -750,7 +895,7 @@
 
     .performance-stat-sub {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -760,7 +905,7 @@
 
     .performance-headline {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
       font-weight: 700;
       line-height: 1.18;
       color: var(--white);
@@ -769,7 +914,7 @@
     }
 
     .performance-copy {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: var(--white);
       max-width: 550px;
       font-weight: 500;
@@ -786,7 +931,7 @@
       background-image: var(--tex-dots-cyan);
       color: var(--ink);
       border-radius: var(--radius-md);
-      padding: 28px 24px;
+      padding: 26px 24px;
       box-shadow: 0 7px 0 rgba(10, 17, 20, 0.14), var(--shadow-sm);
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
@@ -798,7 +943,7 @@
 
     .perf-card-label {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -812,20 +957,136 @@
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 6px;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .perf-card-desc {
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--ink-muted);
       line-height: 1.5;
+    }
+
+    /* =========================
+       WHO WE WORK WITH SECTION
+       ========================= */
+    .clients-section {
+      background-color: var(--white);
+    }
+
+    .clients-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background-color: var(--white);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--border-light);
+      transition: all 0.25s var(--ease);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background-color: var(--cyan);
+      border-color: var(--cyan);
+      color: var(--white);
+      box-shadow: 0 4px 0 rgba(10, 17, 20, 0.14);
+    }
+
+    .niche-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .niche-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border-light);
+      border-bottom: 4px solid var(--cyan);
+      border-radius: var(--radius-md);
+      padding: 24px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s var(--ease), opacity 0.3s ease;
+    }
+
+    .niche-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: var(--shadow-cyan-glow);
+    }
+
+    .niche-card.is-hidden {
+      display: none;
+    }
+
+    .niche-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--cyan);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 rgba(10, 17, 20, 0.12);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .niche-card:hover .niche-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .niche-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .niche-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .niche-card--highlight {
+      background-image: var(--tex-dots-cyan);
+      border-color: var(--cyan);
     }
 
     /* =========================
        SERVICES SECTION
        ========================= */
     .services-section {
-      border-bottom: 1px solid var(--border-light);
+      position: relative;
     }
 
     .section-header-split {
@@ -895,12 +1156,8 @@
     }
 
     /* =========================
-       4-STEP PRODUCTION ARCHITECTURE SECTION
+       4-STEP PRODUCTION ARCHITECTURE
        ========================= */
-    .process-section {
-      border-bottom: 1px solid var(--border-light);
-    }
-
     .process-header {
       max-width: 720px;
       margin-bottom: 56px;
@@ -973,89 +1230,153 @@
     }
 
     /* =========================
-       CONTENT FORMATS & NICHES SECTION
+       PRICING SECTION
        ========================= */
-    .formats-section {
-      border-bottom: 1px solid var(--border-light);
+    .pricing-section {
+      position: relative;
     }
 
-    .formats-grid {
+    .pricing-header {
+      text-align: center;
+      max-width: 720px;
+      margin-inline: auto;
+      margin-bottom: 56px;
+    }
+
+    .pricing-header .section-lead {
+      margin-inline: auto;
+    }
+
+    .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 980px;
+      margin-inline: auto;
+      align-items: stretch;
     }
 
-    .format-card {
+    .pricing-card {
+      border-radius: var(--radius-lg);
       background-color: var(--white);
-      background-image: var(--tex-dots-cyan);
-      border: 1.5px solid var(--border-light);
-      border-bottom: 5px solid var(--cyan);
-      border-radius: var(--radius-md);
-      padding: 36px 30px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s var(--ease);
+      padding: 46px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      box-shadow: var(--shadow-3d-white);
+      border: 2px solid var(--border-light);
+      transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), border-color 0.3s ease;
     }
 
-    .format-card:hover {
-      transform: translateY(-5px);
+    .pricing-card:hover {
+      transform: translateY(-6px);
       border-color: var(--cyan);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-3d-cyan);
     }
 
-    .format-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
+    .pricing-card--featured {
+      box-shadow: var(--shadow-3d-cyan);
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--cyan);
+      color: var(--white);
+      margin-bottom: 18px;
+      box-shadow: 0 3px 0 rgba(10, 17, 20, 0.12);
+    }
+
+    .pricing-target {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .pricing-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid var(--border-light);
+    }
+
+    .pricing-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .pricing-period {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pricing-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .pricing-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
       background-color: var(--cyan);
       color: var(--white);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 0 rgba(10, 17, 20, 0.14);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .format-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.32rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .format-card p {
-      font-size: 0.96rem;
+    .pricing-disclaimer {
+      text-align: center;
+      max-width: 700px;
+      margin: 34px auto 0;
+      font-size: 0.88rem;
       color: var(--ink-muted);
-      line-height: 1.65;
-      margin-bottom: 20px;
-    }
-
-    .format-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .format-chip {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--ink);
+      padding: 14px 20px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
       background-color: var(--white);
-      border: 1px solid var(--border-cyan);
-      padding: 4px 10px;
-      border-radius: 999px;
     }
 
     /* =========================
-       COMPARISON SECTION
+       COMPARISON SECTION (FAME CLIPPING vs Meta Ads, Google Ads, Organic Clipping)
        ========================= */
-    .comparison-section {
-      border-bottom: 1px solid var(--border-light);
-    }
-
     .comparison-header {
       text-align: center;
-      max-width: 720px;
+      max-width: 760px;
       margin-inline: auto;
       margin-bottom: 56px;
     }
@@ -1064,10 +1385,10 @@
       margin-inline: auto;
     }
 
-    .comparison-grid {
+    .comparison-grid-4 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
       align-items: stretch;
     }
 
@@ -1086,7 +1407,7 @@
     }
 
     .compare-card--fame:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
     }
 
     .compare-card--ads {
@@ -1096,10 +1417,11 @@
 
     .compare-card--ads:hover {
       transform: translateY(-3px);
+      border-color: var(--border-cyan);
     }
 
     .compare-card-head {
-      padding: 30px 32px;
+      padding: 26px 24px;
     }
 
     .compare-card--fame .compare-card-head {
@@ -1117,13 +1439,13 @@
     .compare-tag {
       display: inline-block;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .compare-card--fame .compare-tag {
@@ -1139,25 +1461,25 @@
 
     .compare-card-head h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.68rem;
+      font-size: 1.32rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
 
     .compare-list {
       list-style: none;
-      padding: 34px 32px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 16px;
       flex: 1;
     }
 
     .compare-item {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-      font-size: 1.05rem;
+      gap: 11px;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--ink);
       transition: transform 0.25s var(--ease);
@@ -1173,20 +1495,20 @@
     }
 
     .compare-icon {
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .compare-card--fame .compare-icon {
       background-color: var(--cyan);
       color: var(--white);
-      box-shadow: 0 3px 0 rgba(10, 17, 20, 0.14);
+      box-shadow: 0 2px 0 rgba(10, 17, 20, 0.14);
     }
 
     .compare-card--ads .compare-icon {
@@ -1205,10 +1527,6 @@
     /* =========================
        ABOUT SECTION
        ========================= */
-    .about-section {
-      border-bottom: 1px solid var(--border-light);
-    }
-
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1262,12 +1580,8 @@
     }
 
     /* =========================
-       FAQ SECTION (Professional Agency Depth)
+       FAQ SECTION
        ========================= */
-    .faq-section {
-      background-color: var(--white);
-    }
-
     .faq-layout {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
@@ -1370,7 +1684,7 @@
     .cta-banner p {
       color: var(--ink-muted);
       font-size: 1.03rem;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     /* =========================
@@ -1403,27 +1717,25 @@
     }
 
     .contact-hero {
-      max-width: 720px;
+      max-width: 740px;
       margin-bottom: 52px;
     }
 
-    .contact-cards-grid {
+    .contact-cards-grid-3 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
       margin-bottom: 32px;
     }
 
     .contact-card {
       background-color: var(--white);
-      background-image: var(--tex-dots-cyan);
-      border: 2px solid var(--cyan);
       border-radius: var(--radius-lg);
-      padding: 46px 40px;
+      padding: 40px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 32px;
+      gap: 28px;
       box-shadow: var(--shadow-3d-cyan);
       transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
     }
@@ -1435,7 +1747,7 @@
     .contact-card-top {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .contact-platform-badge {
@@ -1443,12 +1755,12 @@
       align-items: center;
       gap: 10px;
       width: fit-content;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       background-color: var(--cyan);
       color: var(--white);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1457,14 +1769,14 @@
 
     .contact-card h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.15rem;
+      font-size: 1.85rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .contact-card p {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--ink-muted);
       line-height: 1.6;
     }
@@ -1564,7 +1876,7 @@
     }
 
     .footer-brand {
-      max-width: 350px;
+      max-width: 360px;
     }
 
     .footer-brand img {
@@ -1574,8 +1886,16 @@
       margin-bottom: 16px;
     }
 
+    .footer-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
     .footer-brand p {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink-muted);
       line-height: 1.65;
     }
@@ -1645,12 +1965,13 @@
     /* =========================
        RESPONSIVE BREAKPOINTS
        ========================= */
-    @media (max-width: 1080px) {
-      .process-grid {
+    @media (max-width: 1120px) {
+      .process-grid,
+      .comparison-grid-4 {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .formats-grid {
+      .niche-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -1659,7 +1980,8 @@
       .hero-grid,
       .performance-grid,
       .about-grid,
-      .faq-layout {
+      .faq-layout,
+      .contact-cards-grid-3 {
         grid-template-columns: 1fr;
       }
 
@@ -1674,7 +1996,7 @@
       }
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .nav-links,
       .nav-actions .btn {
         display: none;
@@ -1685,15 +2007,13 @@
       }
 
       .services-grid,
-      .formats-grid,
-      .comparison-grid,
-      .contact-cards-grid,
+      .pricing-grid,
       .contact-info-strip {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 600px) {
       .section {
         padding-block: 76px;
       }
@@ -1703,14 +2023,16 @@
         padding-bottom: 64px;
       }
 
+      .niche-grid,
       .process-grid,
+      .comparison-grid-4,
       .performance-cards {
         grid-template-columns: 1fr;
       }
 
       .hero-panel,
       .service-card,
-      .format-card,
+      .pricing-card,
       .contact-card,
       .contact-email-card {
         padding: 28px 22px;
@@ -1737,8 +2059,10 @@
       html {
         scroll-behavior: auto;
       }
+      .page-loader-bar,
       .reveal,
-      .hero-animate {
+      .hero-animate,
+      .text-reveal-inner {
         opacity: 1;
         transform: none;
         animation: none;
@@ -1746,14 +2070,19 @@
       }
       .eyebrow-dot,
       .hero-panel,
-      .marquee-track {
+      .marquee-track,
+      .surface-dots,
+      .surface-iso,
+      .surface-cyan-3d,
+      .animated-border-card {
         animation: none;
       }
       .btn,
       .btn::before,
       .service-card,
       .process-card,
-      .format-card,
+      .niche-card,
+      .pricing-card,
       .contact-card,
       .perf-card,
       .about-pillar {
@@ -1763,6 +2092,9 @@
   </style>
 </head>
 <body>
+
+  <!-- TOP LOADING PROGRESS BAR -->
+  <div class="page-loader-bar" aria-hidden="true"></div>
 
   <!-- =========================
        NAVIGATION
@@ -1776,7 +2108,9 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#home" class="nav-link active" data-route="home">Home</a></li>
+          <li><a href="#clients" class="nav-link" data-route="clients">Who We Serve</a></li>
           <li><a href="#services" class="nav-link" data-route="services">Services</a></li>
+          <li><a href="#pricing" class="nav-link" data-route="pricing">Pricing</a></li>
           <li><a href="#about" class="nav-link" data-route="about">About</a></li>
           <li><a href="#contact" class="nav-link" data-route="contact">Contact</a></li>
         </ul>
@@ -1798,7 +2132,9 @@
       <div class="container">
         <ul class="mobile-nav-list">
           <li><a href="#home" class="nav-link" data-route="home">Home</a></li>
+          <li><a href="#clients" class="nav-link" data-route="clients">Who We Serve</a></li>
           <li><a href="#services" class="nav-link" data-route="services">Services</a></li>
+          <li><a href="#pricing" class="nav-link" data-route="pricing">Pricing</a></li>
           <li><a href="#about" class="nav-link" data-route="about">About</a></li>
           <li><a href="#contact" class="nav-link" data-route="contact">Contact</a></li>
         </ul>
@@ -1814,6 +2150,7 @@
 
     <!-- HERO SECTION -->
     <section class="hero surface-dots" id="home">
+      <canvas class="particles-canvas" id="heroParticles" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-badges-row hero-animate hero-delay-1">
@@ -1822,6 +2159,11 @@
               Short-Form Clipping Agency
             </div>
             <div class="client-pill">Worked with 25+ Clients</div>
+          </div>
+
+          <div class="hero-tagline hero-animate hero-delay-1">
+            <span class="hero-tagline-bar" aria-hidden="true"></span>
+            Your Content. Our Clippers. Millions of Views.
           </div>
 
           <h1 class="hero-headline hero-animate hero-delay-2">
@@ -1860,11 +2202,11 @@
           </div>
         </div>
 
-        <div class="hero-panel-wrap hero-animate hero-delay-3">
+        <div class="hero-panel-wrap hero-animate hero-delay-3" id="heroParallaxWrap">
           <aside class="hero-panel tilt-3d" id="pipelinePanel" aria-label="FAME CLIPPING Workflow">
             <div class="hero-panel-header">
               <span class="hero-panel-title">Agency Production Flow</span>
-              <span class="hero-panel-badge">End-to-End</span>
+              <span class="hero-panel-badge">10,000+ Network</span>
             </div>
 
             <div class="pipeline-step is-active">
@@ -1899,72 +2241,312 @@
     <div class="marquee-bar" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>Your Content. Our Clippers. Millions of Views.</span>
           <span class="marquee-item"><span class="marquee-dot"></span>100M+ Views Generated</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>10,000+ Clippers Network</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Global Client Reach</span>
           <span class="marquee-item"><span class="marquee-dot"></span>Worked With 25+ Clients</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Short-Form Video Strategy</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Organic Content Distribution</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>YouTube Shorts &bull; Reels &bull; TikTok</span>
         </div>
         <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>Your Content. Our Clippers. Millions of Views.</span>
           <span class="marquee-item"><span class="marquee-dot"></span>100M+ Views Generated</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>10,000+ Clippers Network</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Global Client Reach</span>
           <span class="marquee-item"><span class="marquee-dot"></span>Worked With 25+ Clients</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Short-Form Video Strategy</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Organic Content Distribution</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>YouTube Shorts &bull; Reels &bull; TikTok</span>
         </div>
       </div>
     </div>
 
-    <!-- PERFORMANCE SECTION -->
+    <!-- PERFORMANCE & AGENCY STATISTICS SECTION -->
     <section class="performance-section surface-cyan-3d" id="performance" aria-labelledby="performanceHeading">
       <div class="container performance-grid">
         <div class="reveal">
-          <span class="performance-kicker">Verified Track Record</span>
+          <span class="performance-kicker">Agency Statistics &amp; Track Record</span>
 
           <div class="performance-stats-row">
             <div class="performance-stat-block">
-              <div class="performance-stat" id="viewsCounter" data-target="100" data-suffix="M+">100M+</div>
+              <div class="performance-stat count-stat" data-target="100" data-suffix="M+">100M+</div>
               <span class="performance-stat-sub">Views Generated</span>
             </div>
             <div class="performance-stat-block">
-              <div class="performance-stat" id="clientsCounter" data-target="25" data-suffix="+">25+</div>
+              <div class="performance-stat count-stat" data-target="10000" data-suffix="+" data-format="comma">10,000+</div>
+              <span class="performance-stat-sub">Clippers Network</span>
+            </div>
+            <div class="performance-stat-block">
+              <div class="performance-stat count-stat" data-target="25" data-suffix="+">25+</div>
               <span class="performance-stat-sub">Clients Worked With</span>
             </div>
           </div>
 
           <h2 class="performance-headline" id="performanceHeading">100M+ Views Generated for Clients.</h2>
           <p class="performance-copy">
-            Having worked with 25+ clients across creator channels, podcasts, and media brands, FAME CLIPPING builds consistent short-form volume and structured organic distribution to help voices reach wider audiences.
+            Backed by a 10,000+ clippers network and global client reach across multiple content niches, FAME CLIPPING converts long-form recordings into high-volume short-form distribution.
           </p>
         </div>
 
         <div class="performance-cards">
           <div class="perf-card tilt-3d reveal" style="--delay: 0ms;">
-            <div class="perf-card-label">Client Roster</div>
-            <div class="perf-card-value">25+ Clients</div>
-            <p class="perf-card-desc">Worked with 25+ creators, podcasts, and digital media brands.</p>
+            <div class="perf-card-label">Total Impact</div>
+            <div class="perf-card-value count-stat" data-target="100" data-suffix="M+ Views">100M+ Views</div>
+            <p class="perf-card-desc">100M+ Views Generated across short-form vertical platforms.</p>
           </div>
 
           <div class="perf-card tilt-3d reveal" style="--delay: 90ms;">
-            <div class="perf-card-label">Source Material</div>
-            <div class="perf-card-value">Long-Form Libraries</div>
-            <p class="perf-card-desc">Podcasts, YouTube episodes, interviews, and livestreams.</p>
+            <div class="perf-card-label">Distribution Power</div>
+            <div class="perf-card-value count-stat" data-target="10000" data-suffix="+" data-format="comma">10,000+</div>
+            <p class="perf-card-desc">10,000+ Clippers Network ready to edit and distribute clips.</p>
           </div>
 
           <div class="perf-card tilt-3d reveal" style="--delay: 180ms;">
-            <div class="perf-card-label">Creative Standard</div>
-            <div class="perf-card-value">Hook &amp; Pacing</div>
-            <p class="perf-card-desc">Structured opening hooks and crisp kinetic captions.</p>
+            <div class="perf-card-label">International Scale</div>
+            <div class="perf-card-value">Global Client Reach</div>
+            <p class="perf-card-desc">Serving creators, founders, and businesses worldwide across <span class="count-stat" data-target="50" data-suffix="+">50+</span> regions.</p>
           </div>
 
           <div class="perf-card tilt-3d reveal" style="--delay: 270ms;">
-            <div class="perf-card-label">Growth Model</div>
-            <div class="perf-card-value">Organic Reach</div>
-            <p class="perf-card-desc">Content designed for lasting discoverability across feeds.</p>
+            <div class="perf-card-label">Industry Breadth</div>
+            <div class="perf-card-value">Multiple Content Niches</div>
+            <p class="perf-card-desc">Tailored clipping workflows across <span class="count-stat" data-target="18" data-suffix="+">18+</span> industries and formats.</p>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- WHO WE WORK WITH SECTION -->
+    <section class="section clients-section surface-dots" id="clients" aria-labelledby="clientsHeading">
+      <div class="container">
+        <div class="clients-header reveal">
+          <div>
+            <div class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Who We Work With
+            </div>
+            <h2 class="section-title" id="clientsHeading">
+              <span class="text-reveal-mask"><span class="text-reveal-inner">Built for Every Creator, Brand &amp; Industry</span></span>
+            </h2>
+            <p class="section-lead">
+              From startups and global businesses to streamers, movies, and business logo clipping—we adapt our clipping engine to your market.
+            </p>
+          </div>
+          <a href="#contact" class="btn" data-route="contact">
+            WORK WITH US
+            <svg class="icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="filter-tabs reveal" role="tablist" aria-label="Filter industries we work with">
+          <button type="button" class="filter-btn active" data-filter="all">All Categories (18)</button>
+          <button type="button" class="filter-btn" data-filter="business">Brands &amp; Business</button>
+          <button type="button" class="filter-btn" data-filter="creators">Creators &amp; Media</button>
+          <button type="button" class="filter-btn" data-filter="tech">Tech, Apps &amp; Gaming</button>
+        </div>
+
+        <div class="niche-grid" id="nicheGrid">
+          <!-- 1 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 0ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <h3>Businesses</h3>
+              <p>Short-form brand visibility campaigns built from company media and executive talks.</p>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 40ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <h3>Brands</h3>
+              <p>Consistent short-form storytelling that keeps consumer brands top-of-mind in feeds.</p>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 80ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <h3>Entrepreneurs</h3>
+              <p>Turning interviews, keynotes, and daily insights into wide-reaching vertical clips.</p>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="niche-card reveal" data-category="tech" style="--delay: 120ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <h3>Developers</h3>
+              <p>Product demos, dev logs, and technical breakdowns packaged for high-retention feeds.</p>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 160ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <h3>Founders</h3>
+              <p>Founder-led thought leadership clipped from podcasts, panels, and long-form Q&amp;As.</p>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="niche-card reveal" data-category="creators" style="--delay: 200ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            </div>
+            <div>
+              <h3>Movies</h3>
+              <p>Trailers, behind-the-scenes cuts, and cinematic scene highlights built for discovery.</p>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="niche-card reveal" data-category="tech" style="--delay: 0ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <h3>Apps</h3>
+              <p>Mobile &amp; web app feature showcases integrated into engaging short-form videos.</p>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 40ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <h3>Betting Logos</h3>
+              <p>High-visibility logo placements and branded overlays across viral short-form edits.</p>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 80ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div>
+              <h3>Business Logo Clipping</h3>
+              <p>Clean brand logo watermarking and integration across high-volume organic clip feeds.</p>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="niche-card reveal" data-category="creators" style="--delay: 120ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <div>
+              <h3>Personal Brands</h3>
+              <p>Consistent daily presence designed to expand personal authority and audience recall.</p>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="niche-card reveal" data-category="creators" style="--delay: 160ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </div>
+            <div>
+              <h3>Content Creators</h3>
+              <p>Flagship YouTube videos and vlogs repurposed into native Shorts, Reels, and TikToks.</p>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="niche-card reveal" data-category="creators" style="--delay: 200ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <div>
+              <h3>Podcasts</h3>
+              <p>Multi-cam speaker switching and sharp topic cuts from every long-form episode.</p>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="niche-card reveal" data-category="creators" style="--delay: 0ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5A10 10 0 0 1 12 3a10 10 0 0 1 10 5.5"/><path d="M5.5 12a6.5 6.5 0 0 1 13 0"/><circle cx="12" cy="15" r="2"/></svg>
+            </div>
+            <div>
+              <h3>Streamers</h3>
+              <p>Best livestream reactions, debates, and unscripted highlights edited within hours.</p>
+            </div>
+          </article>
+
+          <!-- 14 -->
+          <article class="niche-card reveal" data-category="tech" style="--delay: 40ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+            </div>
+            <div>
+              <h3>Gaming</h3>
+              <p>Fast-paced gameplay moments, clutch highlights, and commentary built for gaming feeds.</p>
+            </div>
+          </article>
+
+          <!-- 15 -->
+          <article class="niche-card reveal" data-category="tech" style="--delay: 80ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+            </div>
+            <div>
+              <h3>Startups</h3>
+              <p>Launch stories, product announcements, and founder clips driving early awareness.</p>
+            </div>
+          </article>
+
+          <!-- 16 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 120ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h3>Agencies</h3>
+              <p>White-label and partner short-form clipping capacity for marketing and talent agencies.</p>
+            </div>
+          </article>
+
+          <!-- 17 -->
+          <article class="niche-card reveal" data-category="business" style="--delay: 160ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <div>
+              <h3>E-commerce</h3>
+              <p>Product spotlights, reviews, and creator clips crafted to showcase modern products.</p>
+            </div>
+          </article>
+
+          <!-- 18 -->
+          <article class="niche-card niche-card--highlight reveal" data-category="all" style="--delay: 200ms;">
+            <div class="niche-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </div>
+            <div>
+              <h3>And Much More!</h3>
+              <p>Custom short-form clipping campaigns tailored for any niche, format, or creative goal.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal" aria-hidden="true"></div>
 
     <!-- SERVICES SECTION -->
     <section class="section services-section surface-iso" id="services" aria-labelledby="servicesHeading">
@@ -2010,7 +2592,7 @@
             <div class="service-index">03</div>
             <h3>Organic Multi-Platform Distribution</h3>
             <p>
-              We manage structured publishing workflows across TikTok, Instagram Reels, and YouTube Shorts so your content consistently enters new audience feeds.
+              We manage structured publishing workflows across TikTok, Instagram Reels, and YouTube Shorts through our clippers network so your content enters new audience feeds.
             </p>
           </article>
 
@@ -2025,6 +2607,8 @@
       </div>
     </section>
 
+    <div class="section-divider reveal" aria-hidden="true"></div>
+
     <!-- 4-STEP PRODUCTION ARCHITECTURE -->
     <section class="section process-section" id="process" aria-labelledby="processHeading">
       <div class="container">
@@ -2035,7 +2619,7 @@
           </div>
           <h2 class="section-title" id="processHeading">How We Turn One Recording Into Weeks of Clips</h2>
           <p class="section-lead">
-            A structured four-phase production system engineered so creators never have to manage editors, timestamps, or daily uploads alone.
+            A structured four-phase production system engineered so creators and businesses never have to manage editors, timestamps, or daily uploads alone.
           </p>
         </div>
 
@@ -2079,76 +2663,121 @@
       </div>
     </section>
 
-    <!-- CONTENT FORMATS & CREATOR NICHES -->
-    <section class="section formats-section surface-dots" id="formats" aria-labelledby="formatsHeading">
+    <div class="section-divider reveal" aria-hidden="true"></div>
+
+    <!-- PRICING SECTION -->
+    <section class="section pricing-section surface-dots" id="pricing" aria-labelledby="pricingHeading">
       <div class="container">
-        <div class="section-header-split reveal">
-          <div>
-            <div class="section-eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              Who We Serve
-            </div>
-            <h2 class="section-title" id="formatsHeading">Built for High-Output Creators &amp; Media Shows</h2>
-            <p class="section-lead">
-              We adapt our clipping style to match your voice, brand tone, and audience expectations across core long-form formats.
-            </p>
+        <div class="pricing-header reveal">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Campaign Packages
           </div>
+          <h2 class="section-title" id="pricingHeading">Transparent Clipping Campaign Packages</h2>
+          <p class="section-lead">
+            Choose the campaign scale built for your growth stage—powered by our 10,000+ clippers network and full production pipeline.
+          </p>
         </div>
 
-        <div class="formats-grid">
-          <article class="format-card reveal" style="--delay: 0ms;">
-            <div class="format-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="22"></line>
+        <div class="pricing-grid">
+          <!-- PACKAGE 1 -->
+          <article class="pricing-card tilt-3d reveal" style="--delay: 0ms;">
+            <div>
+              <span class="pricing-badge">Package 01</span>
+              <div class="pricing-target">1 MILLION VIEWS</div>
+              <div class="pricing-price-row">
+                <span class="pricing-price">$499</span>
+                <span class="pricing-period">/ campaign target</span>
+              </div>
+              <ul class="pricing-features">
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>1 Million Views Campaign Target</span>
+                </li>
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Dedicated Long-Form to Short-Form Clipping</span>
+                </li>
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Multi-Platform Organic Distribution (TikTok, Reels, Shorts)</span>
+                </li>
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Optional Brand / Business Logo Integration</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-lg" data-route="contact">
+              GET STARTED
+              <svg class="icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
               </svg>
-            </div>
-            <h3>Podcasts &amp; Video Shows</h3>
-            <p>Multi-cam speaker switching, conversational pacing, and sharp topic isolation that turns full episodes into standalone clips.</p>
-            <div class="format-tags">
-              <span class="format-chip">Multi-Cam</span>
-              <span class="format-chip">Interviews</span>
-              <span class="format-chip">Roundtables</span>
-            </div>
+            </a>
           </article>
 
-          <article class="format-card reveal" style="--delay: 100ms;">
-            <div class="format-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          <!-- PACKAGE 2 -->
+          <article class="pricing-card pricing-card--featured animated-border-card tilt-3d reveal" style="--delay: 140ms;">
+            <div>
+              <span class="pricing-badge">Package 02 &bull; High Scale</span>
+              <div class="pricing-target">10 MILLION VIEWS</div>
+              <div class="pricing-price-row">
+                <span class="pricing-price">$4,799</span>
+                <span class="pricing-period">/ campaign target</span>
+              </div>
+              <ul class="pricing-features">
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>10 Million Views Campaign Target</span>
+                </li>
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Expanded Access to Our 10,000+ Clippers Network</span>
+                </li>
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>High-Volume Multi-Platform Organic Distribution</span>
+                </li>
+                <li class="pricing-feature">
+                  <span class="pricing-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Priority Creative Strategy, Hook Testing &amp; Logo Clipping</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-lg" data-route="contact">
+              GET STARTED
+              <svg class="icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
               </svg>
-            </div>
-            <h3>YouTubers &amp; Streamers</h3>
-            <p>High-energy reactions, key highlights, and storytelling arcs extracted from long streams and flagship YouTube uploads.</p>
-            <div class="format-tags">
-              <span class="format-chip">Livestreams</span>
-              <span class="format-chip">Vlogs</span>
-              <span class="format-chip">Commentary</span>
-            </div>
-          </article>
-
-          <article class="format-card reveal" style="--delay: 200ms;">
-            <div class="format-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <h3>Founders &amp; Personal Brands</h3>
-            <p>Clean, authoritative vertical clips pulled from keynotes, webinars, and long-form Q&amp;A sessions without losing credibility.</p>
-            <div class="format-tags">
-              <span class="format-chip">Keynotes</span>
-              <span class="format-chip">Insights</span>
-              <span class="format-chip">Education</span>
-            </div>
+            </a>
           </article>
         </div>
+
+        <p class="pricing-disclaimer reveal">
+          <strong>Important Notice:</strong> View counts listed above represent campaign targets, not guaranteed results. Organic short-form performance depends on content quality, audience appeal, niche dynamics, and platform algorithms.
+        </p>
       </div>
     </section>
+
+    <div class="section-divider reveal" aria-hidden="true"></div>
 
     <!-- COMPARISON SECTION -->
     <section class="section comparison-section surface-iso" id="comparison" aria-labelledby="comparisonHeading">
@@ -2158,103 +2787,157 @@
             <span class="eyebrow-dot" aria-hidden="true"></span>
             Strategic Comparison
           </div>
-          <h2 class="section-title" id="comparisonHeading">FAME CLIPPING vs. Traditional Advertising</h2>
+          <h2 class="section-title" id="comparisonHeading">FAME CLIPPING vs. Meta Ads, Google Ads &amp; DIY Clipping</h2>
           <p class="section-lead">
-            Understand the structural difference between building organic short-form distribution and running paid ad campaigns.
+            Compare structured agency clipping campaigns against paid advertising channels and solo organic clipping.
           </p>
         </div>
 
-        <div class="comparison-grid">
+        <div class="comparison-grid-4">
           <!-- FAME CLIPPING -->
           <div class="compare-card compare-card--fame tilt-3d reveal" style="--delay: 0ms;">
             <div class="compare-card-head">
-              <span class="compare-tag">Organic Short-Form Engine</span>
+              <span class="compare-tag">Agency Clipping Engine</span>
               <h3>FAME CLIPPING</h3>
             </div>
             <ul class="compare-list">
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
                 <span>Organic content distribution.</span>
               </li>
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
                 <span>Short-form video strategy.</span>
               </li>
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
-                <span>Potential for viral reach.</span>
+                <span>Potential for viral reach via 10,000+ clippers.</span>
               </li>
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
                 <span>Long-term content discoverability.</span>
               </li>
             </ul>
           </div>
 
-          <!-- META ADS & GOOGLE ADS -->
-          <div class="compare-card compare-card--ads tilt-3d reveal" style="--delay: 140ms;">
+          <!-- META ADS -->
+          <div class="compare-card compare-card--ads tilt-3d reveal" style="--delay: 90ms;">
             <div class="compare-card-head">
-              <span class="compare-tag">Paid Media Buying</span>
-              <h3>META ADS &amp; GOOGLE ADS</h3>
+              <span class="compare-tag">Paid Social</span>
+              <h3>Meta Ads</h3>
             </div>
             <ul class="compare-list">
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
-                <span>Paid advertising.</span>
+                <span>Paid advertising model.</span>
               </li>
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
-                <span>Requires advertising budgets.</span>
+                <span>Requires ongoing ad budgets.</span>
               </li>
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
-                <span>Campaign-based reach.</span>
+                <span>Campaign-based reach only.</span>
               </li>
               <li class="compare-item">
                 <span class="compare-icon" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
                 <span>Continued spending may be needed.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- GOOGLE ADS -->
+          <div class="compare-card compare-card--ads tilt-3d reveal" style="--delay: 180ms;">
+            <div class="compare-card-head">
+              <span class="compare-tag">Paid Search &amp; Display</span>
+              <h3>Google Ads</h3>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Paid advertising auctions.</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Requires continuous ad spend.</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Visibility stops when budgets pause.</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Labeled as sponsored placements.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ORGANIC CLIPPING (SOLO / DIY) -->
+          <div class="compare-card compare-card--ads tilt-3d reveal" style="--delay: 270ms;">
+            <div class="compare-card-head">
+              <span class="compare-tag">Solo / In-House</span>
+              <h3>Organic Clipping</h3>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Heavy manual editing workload.</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Limited output from a single account.</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>Harder to maintain daily consistency.</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+                <span>No organized clipper distribution scale.</span>
               </li>
             </ul>
           </div>
         </div>
 
         <p class="comparison-note reveal">
-          Organic performance varies based on content quality, consistency, niche demand, and platform algorithms.
+          Organic performance varies based on content quality, consistency, niche demand, and platform algorithms. No specific view outcome is guaranteed.
         </p>
       </div>
     </section>
+
+    <div class="section-divider reveal" aria-hidden="true"></div>
 
     <!-- ABOUT SECTION -->
     <section class="section about-section" id="about" aria-labelledby="aboutHeading">
@@ -2268,10 +2951,10 @@
             <h2 class="section-title" id="aboutHeading">Your Long-Form Content Deserves a Bigger Audience</h2>
             <div class="about-body">
               <p>
-                Creators and podcasts spend hours producing thoughtful long-form videos, yet most audiences discover new voices through short-form feeds first.
+                Creators, founders, and brands spend hours producing thoughtful long-form videos, yet most audiences discover new voices through short-form feeds first.
               </p>
               <p>
-                FAME CLIPPING bridges that gap. We operate as a dedicated short-form agency partner—taking the long-form content you already produce and converting it into consistent, high-craft clips built for organic distribution.
+                FAME CLIPPING bridges that gap. Guided by our motto—<em>"Your Content. Our Clippers. Millions of Views."</em>—we operate as an international short-form clipping agency connecting your raw content with our 10,000+ clippers network.
               </p>
               <p>
                 Having worked with 25+ clients and generated 100M+ views, our focus remains disciplined: sharp storytelling, clean visual execution, and sustainable output without adding production overhead to your schedule.
@@ -2297,6 +2980,8 @@
       </div>
     </section>
 
+    <div class="section-divider reveal" aria-hidden="true"></div>
+
     <!-- FAQ SECTION -->
     <section class="section faq-section surface-dots" id="faq" aria-labelledby="faqHeading">
       <div class="container">
@@ -2308,24 +2993,35 @@
             </div>
             <h2 class="section-title" id="faqHeading">Frequently Asked Questions</h2>
             <p class="section-lead">
-              Clear answers on how our clipping agency works, what long-form sources we accept, and how to get started.
+              Clear answers on how our clipping agency works, our packages, and how to launch your next campaign.
             </p>
           </div>
 
           <div class="faq-list reveal">
             <div class="faq-item open">
               <button type="button" class="faq-trigger" aria-expanded="true">
-                <span>What types of long-form content do you work with?</span>
+                <span>What types of long-form content and businesses do you work with?</span>
                 <span class="faq-plus" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
               </button>
               <div class="faq-panel">
                 <p class="faq-answer">
-                  We work with podcasts, YouTube episodes, livestreams, interviews, webinars, and keynote recordings. You can share raw video files, cloud links, or already-published YouTube URLs.
+                  We work with businesses, brands, entrepreneurs, founders, developers, apps, startups, movies, streamers, podcasts, gaming creators, e-commerce brands, betting &amp; business logo clipping campaigns, and more.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Are the view numbers in your pricing packages guaranteed?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer">
+                  No. Both the 1 Million Views ($499) and 10 Million Views ($4,799) packages represent campaign targets, not guaranteed outcomes. Organic reach depends on content strength, niche appeal, and platform distribution algorithms.
                 </p>
               </div>
             </div>
@@ -2334,10 +3030,7 @@
               <button type="button" class="faq-trigger" aria-expanded="false">
                 <span>Which short-form platforms are the clips formatted for?</span>
                 <span class="faq-plus" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
               </button>
               <div class="faq-panel">
@@ -2349,34 +3042,14 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Do I need to film anything extra specifically for clips?</span>
-                <span class="faq-plus" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
-                </span>
-              </button>
-              <div class="faq-panel">
-                <p class="faq-answer">
-                  No extra filming is required. Our team extracts the strongest moments directly from the long-form content you already record.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false">
                 <span>How do I start a project with FAME CLIPPING?</span>
                 <span class="faq-plus" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </span>
               </button>
               <div class="faq-panel">
                 <p class="faq-answer">
-                  Visit our Contact page to message us directly on Whop, connect on Instagram, or send your channel details via email to fameagency100@gmail.com.
+                  Visit our Contact page to message us on Whop, connect on Instagram, reach out on X / Twitter, or email us directly at fameagency100@gmail.com.
                 </p>
               </div>
             </div>
@@ -2386,7 +3059,7 @@
         <div class="cta-banner reveal">
           <div>
             <h3>Ready to Turn Long-Form Into Short-Form Reach?</h3>
-            <p>Connect with the FAME CLIPPING team on Whop, Instagram, or via email at fameagency100@gmail.com.</p>
+            <p>Connect with the FAME CLIPPING team on Whop, Instagram, X / Twitter, or email us at fameagency100@gmail.com.</p>
           </div>
           <a href="#contact" class="btn" data-route="contact">
             WORK WITH US
@@ -2421,13 +3094,13 @@
         </div>
         <h1 class="section-title" id="contactPageHeading">Work With Our Clipping Team</h1>
         <p class="section-lead">
-          Reach out directly through our official channels below to discuss your short-form content strategy and upcoming projects.
+          Your Content. Our Clippers. Millions of Views. Choose your preferred platform below to discuss your next campaign.
         </p>
       </div>
 
-      <div class="contact-cards-grid">
+      <div class="contact-cards-grid-3">
         <!-- WHOP CARD -->
-        <article class="contact-card tilt-3d">
+        <article class="contact-card animated-border-card tilt-3d">
           <div class="contact-card-top">
             <span class="contact-platform-badge">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2450,7 +3123,7 @@
         </article>
 
         <!-- INSTAGRAM CARD -->
-        <article class="contact-card tilt-3d">
+        <article class="contact-card animated-border-card tilt-3d">
           <div class="contact-card-top">
             <span class="contact-platform-badge">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2466,6 +3139,30 @@
           <div>
             <a href="https://www.instagram.com/fame_clipping?dmpr=a2IzeWk3a2xsZXpr" target="_blank" rel="noopener noreferrer" class="btn btn-lg">
               CONTACT ON INSTAGRAM
+              <svg class="icon-diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- X / TWITTER CARD -->
+        <article class="contact-card animated-border-card tilt-3d">
+          <div class="contact-card-top">
+            <span class="contact-platform-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l16 16"></path>
+                <path d="M20 4L4 20"></path>
+              </svg>
+              Direct X Channel
+            </span>
+            <h2>X / TWITTER</h2>
+            <p>Connect directly on X for campaign inquiries and updates.</p>
+          </div>
+          <div>
+            <a href="https://x.com/aryan_ra96" target="_blank" rel="noopener noreferrer" class="btn btn-lg">
+              CONTACT ON X
               <svg class="icon-diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7"></path>
                 <path d="M7 7h10v10"></path>
@@ -2498,15 +3195,15 @@
       <div class="contact-info-strip">
         <div class="contact-info-item">
           <h3>What to Share</h3>
-          <p>Include a link to your YouTube channel, podcast, or long-form library along with your content goals.</p>
+          <p>Include a link to your YouTube channel, podcast, brand, or long-form library along with your target package.</p>
         </div>
         <div class="contact-info-item">
-          <h3>Proven Client Experience</h3>
-          <p>Worked with 25+ clients across creators, podcast hosts, founders, and digital media teams.</p>
+          <h3>Global Clipper Network</h3>
+          <p>10,000+ clippers network and 25+ clients worked with across multiple content niches worldwide.</p>
         </div>
         <div class="contact-info-item">
           <h3>Distribution Platforms</h3>
-          <p>Short-form vertical videos tailored for YouTube Shorts, Instagram Reels, and TikTok.</p>
+          <p>Short-form vertical videos tailored for YouTube Shorts, Instagram Reels, TikTok, and X Video.</p>
         </div>
       </div>
     </div>
@@ -2522,8 +3219,9 @@
           <a href="#home" class="brand-logo" data-route="home" aria-label="FAME CLIPPING Home">
             <img src="https://i.ibb.co/gZfNDybT/1000335180.png" alt="FAME CLIPPING Logo" />
           </a>
+          <div class="footer-tagline">Your Content. Our Clippers. Millions of Views.</div>
           <p>
-            Transforming long-form content into engaging short-form videos that help creators reach wider audiences.
+            Transforming long-form content into engaging short-form videos that help creators, brands, and businesses reach wider audiences globally.
           </p>
         </div>
 
@@ -2532,7 +3230,9 @@
             <h4>Navigation</h4>
             <ul class="footer-links">
               <li><a href="#home" data-route="home">Home</a></li>
+              <li><a href="#clients" data-route="clients">Who We Serve</a></li>
               <li><a href="#services" data-route="services">Services</a></li>
+              <li><a href="#pricing" data-route="pricing">Pricing</a></li>
               <li><a href="#about" data-route="about">About</a></li>
               <li><a href="#contact" data-route="contact">Contact</a></li>
             </ul>
@@ -2543,6 +3243,7 @@
             <ul class="footer-links">
               <li><a href="https://whop.com/@fame-agency" target="_blank" rel="noopener noreferrer">Whop</a></li>
               <li><a href="https://www.instagram.com/fame_clipping?dmpr=a2IzeWk3a2xsZXpr" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://x.com/aryan_ra96" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
               <li><a href="mailto:fameagency100@gmail.com">fameagency100@gmail.com</a></li>
             </ul>
           </div>
@@ -2551,7 +3252,7 @@
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> FAME CLIPPING. All rights reserved.</span>
-        <span>100M+ Views Generated &bull; Worked with 25+ Clients</span>
+        <span>100M+ Views Generated &bull; 10,000+ Clippers Network &bull; Worked with 25+ Clients</span>
       </div>
     </div>
   </footer>
@@ -2568,6 +3269,9 @@
       const yearEl = document.getElementById('year');
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const copyEmailText = document.getElementById('copyEmailText');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
 
       if (yearEl) {
         yearEl.textContent = new Date().getFullYear();
@@ -2653,7 +3357,7 @@
         const hash = window.location.hash.replace('#', '').toLowerCase();
         if (hash === 'contact') {
           navigateTo('contact', false);
-        } else if (hash === 'services' || hash === 'about') {
+        } else if (hash === 'clients' || hash === 'services' || hash === 'pricing' || hash === 'about') {
           navigateTo(hash, false);
         } else {
           navigateTo('home', false);
@@ -2663,12 +3367,18 @@
       window.addEventListener('hashchange', handleHashChange);
       handleHashChange();
 
-      // Navbar scroll shadow
+      // Navbar scroll shadow + subtle hero parallax
+      const heroParallaxWrap = document.getElementById('heroParallaxWrap');
       window.addEventListener('scroll', function () {
         if (window.scrollY > 12) {
           navbar.classList.add('scrolled');
         } else {
           navbar.classList.remove('scrolled');
+        }
+
+        if (heroParallaxWrap && supportsFinePointer && !prefersReducedMotion && !homeView.hidden) {
+          const yOffset = Math.min(window.scrollY * 0.06, 28);
+          heroParallaxWrap.style.transform = 'translate3d(0,' + yOffset.toFixed(1) + 'px,0)';
         }
       }, { passive: true });
 
@@ -2695,6 +3405,27 @@
           }, 2200);
         });
       }
+
+      // Interactive "Who We Work With" Category Filters
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const nicheCards = document.querySelectorAll('.niche-card');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          nicheCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter || cat === 'all') {
+              card.classList.remove('is-hidden');
+              card.classList.add('visible');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
 
       // Interactive FAQ Accordion
       const faqItems = document.querySelectorAll('.faq-item');
@@ -2730,14 +3461,11 @@
       });
 
       // Subtle Interactive 3D Tilt on Desktop Fine Pointers
-      const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
       if (supportsFinePointer && !prefersReducedMotion) {
         const tiltCards = document.querySelectorAll('.tilt-3d');
         tiltCards.forEach(function (card) {
           const isLargePanel = card.id === 'pipelinePanel';
-          const maxDeg = isLargePanel ? 4.5 : 3.5;
+          const maxDeg = isLargePanel ? 4.5 : 3.2;
 
           card.addEventListener('mousemove', function (e) {
             const rect = card.getBoundingClientRect();
@@ -2779,8 +3507,8 @@
         }, 2800);
       }
 
-      // Scroll reveal animations
-      const revealEls = document.querySelectorAll('.reveal');
+      // Scroll reveal animations (also triggers text reveal masks & dividers)
+      const revealEls = document.querySelectorAll('.reveal, .section-divider');
       if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver(function (entries, observer) {
           entries.forEach(function (entry) {
@@ -2789,7 +3517,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
 
         revealEls.forEach(function (el) {
           revealObserver.observe(el);
@@ -2800,10 +3528,15 @@
         });
       }
 
-      // Animated counters for 100M+ Views and 25+ Clients
+      // Animated counters for all .count-stat elements
+      function formatNumber(num, useComma) {
+        return useComma ? num.toLocaleString('en-US') : String(num);
+      }
+
       function animateCounter(el, duration) {
         const target = parseInt(el.getAttribute('data-target'), 10);
         const suffix = el.getAttribute('data-suffix') || '';
+        const useComma = el.getAttribute('data-format') === 'comma';
         const startTime = performance.now();
 
         function step(now) {
@@ -2811,34 +3544,107 @@
           const progress = Math.min(elapsed / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
           const current = Math.max(1, Math.round(eased * target));
-          el.textContent = current + suffix;
+          el.textContent = formatNumber(current, useComma) + suffix;
           if (progress < 1) {
             requestAnimationFrame(step);
           } else {
-            el.textContent = target + suffix;
+            el.textContent = formatNumber(target, useComma) + suffix;
           }
         }
 
         requestAnimationFrame(step);
       }
 
-      const viewsCounter = document.getElementById('viewsCounter');
-      const clientsCounter = document.getElementById('clientsCounter');
+      const performanceSection = document.getElementById('performance');
+      const countStats = document.querySelectorAll('.count-stat');
       let countersAnimated = false;
 
-      if (viewsCounter && clientsCounter && 'IntersectionObserver' in window && !prefersReducedMotion) {
+      if (performanceSection && countStats.length > 0 && 'IntersectionObserver' in window && !prefersReducedMotion) {
         const counterObserver = new IntersectionObserver(function (entries, observer) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting && !countersAnimated) {
               countersAnimated = true;
-              animateCounter(viewsCounter, 950);
-              animateCounter(clientsCounter, 800);
+              countStats.forEach(function (el, idx) {
+                animateCounter(el, 850 + (idx % 3) * 140);
+              });
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.25 });
 
-        counterObserver.observe(viewsCounter);
+        counterObserver.observe(performanceSection);
+      }
+
+      // Subtle Floating Cyan Particles in Hero
+      const canvas = document.getElementById('heroParticles');
+      if (canvas && !prefersReducedMotion) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrameId = null;
+
+        function resizeCanvas() {
+          const heroEl = canvas.parentElement;
+          if (!heroEl) return;
+          canvas.width = heroEl.offsetWidth;
+          canvas.height = heroEl.offsetHeight;
+        }
+
+        function initParticles() {
+          const count = Math.min(28, Math.max(12, Math.floor(canvas.width / 50)));
+          particles = [];
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              size: Math.random() * 3.2 + 1.8,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: -(Math.random() * 0.35 + 0.12),
+              alpha: Math.random() * 0.28 + 0.12,
+              isSquare: Math.random() > 0.55
+            });
+          }
+        }
+
+        function drawParticles() {
+          if (!homeView.hidden) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx;
+              p.y += p.vy;
+
+              if (p.y < -10) {
+                p.y = canvas.height + 10;
+                p.x = Math.random() * canvas.width;
+              }
+              if (p.x < -10) p.x = canvas.width + 10;
+              if (p.x > canvas.width + 10) p.x = -10;
+
+              ctx.fillStyle = 'rgba(0, 217, 255, ' + p.alpha.toFixed(2) + ')';
+              if (p.isSquare) {
+                ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 1.4);
+              } else {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+          animFrameId = requestAnimationFrame(drawParticles);
+        }
+
+        resizeCanvas();
+        initParticles();
+        drawParticles();
+
+        let resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            resizeCanvas();
+            initParticles();
+          }, 150);
+        });
       }
     })();
   </script>
